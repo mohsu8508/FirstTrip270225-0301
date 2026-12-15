@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#263f60">
+<title>我的第一次獨遊自由行｜澳門・珠海・上海</title>
+<style>
+:root{
+  --navy:#263f60;--blue:#607b95;--mist:#b6c5d1;--pale:#e9f0f2;--paper:#f5f7f7;
+  --ink:#25384a;--muted:#6c7d8c;--line:#263f60;--white:#fff;
+  --sight:#eaf1f6;--food:#f3eee7;--shop:#eaf0e9;--neutral:#eef1f3;
+  --radius:16px;--shadow:0 2px 10px rgba(38,63,96,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:16px;line-height:1.65}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:var(--navy);text-decoration:none}
+.app{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.hero{background:var(--navy);color:#fff;border-radius:0 0 24px 24px;padding:26px 20px 22px;margin:0 -14px 18px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-65px;top:-75px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:#d4e0e8}
+h1{font-size:27px;line-height:1.25;margin:8px 0 6px}
+.hero p{margin:0;color:#dce6ed}
+.hero-stats{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);border-radius:12px;padding:8px 12px;min-width:100px}
+.stat b{display:block;font-size:18px}
+.stat small{font-size:12px;color:#dce6ed}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:16px 0 22px}
+.nav button{min-height:66px;border:1.5px solid var(--navy);border-radius:15px;background:#fff;color:var(--navy);font-weight:700;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.nav button.active{background:var(--navy);color:#fff}
+.nav .ico{font-size:20px;line-height:1.1}
+.nav button{font-size:13px;padding:7px 2px}
+.manage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0}
+.manage-card{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:13px;margin:10px 0}
+.manage-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.editor-note{font-size:13px;color:var(--muted);margin:4px 0 10px}
+.page{display:none;animation:fadeUp .28s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+h2{font-size:22px;margin:8px 0 12px;color:var(--navy)}
+h3{font-size:18px;margin:0 0 8px;color:var(--navy)}
+h4{font-size:16px;margin:0 0 4px}
+.muted{color:var(--muted);font-size:14px}
+.card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:15px;margin:12px 0;box-shadow:var(--shadow)}
+.card.soft{border-color:#aab9c6}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.wrap{display:flex;flex-wrap:wrap;gap:7px}
+.pill,.tag{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:700;background:#e8eef3;color:var(--navy)}
+.tag.real{background:#e5efe8;color:#355d46}.tag.sample{background:#f4eee2;color:#806338}.tag.pending{background:#edf0f2;color:#657482}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bigtime{font-size:27px;font-weight:800;color:var(--navy);line-height:1.2}
+.flight{border:1.5px solid var(--navy);border-radius:16px;padding:15px;background:white;margin:12px 0}
+.flight-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.airline{font-weight:700}
+.airline-line{display:flex;align-items:center;gap:8px;color:var(--blue);font-size:13px}
+.airline-line:before,.airline-line:after{content:"";height:1px;background:var(--mist);flex:1}
+.flight-meta{border-top:1px dashed #c5d0d8;margin-top:12px;padding-top:10px;font-size:14px;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
+.kv{font-size:14px}.kv b{display:block;color:var(--ink);font-size:15px}
+.day-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:10px 0}
+.day-tabs button{background:#fff;border:1.5px solid var(--navy);border-radius:12px;padding:8px 2px;color:var(--navy);min-height:67px}
+.day-tabs button.active{background:var(--navy);color:#fff;outline:2px solid #d5b66c;outline-offset:1px}
+.day-tabs b{display:block;font-size:16px}.day-tabs small{font-size:12px}
+.summary-sticky{position:sticky;top:0;z-index:5;background:rgba(245,247,247,.97);padding:7px 0 8px;backdrop-filter:blur(8px)}
+.weather{background:#edf2f4;border:1px solid #b6c5d1;border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center}
+.weather .wicon{font-size:29px}
+.timeline{position:relative;padding-left:18px;margin:14px 0}
+.timeline:before{content:"";position:absolute;left:5px;top:8px;bottom:10px;border-left:2px dotted #8197aa}
+.event{position:relative;border:1.5px solid var(--line);border-radius:16px;padding:14px;margin:10px 0;background:#fff}
+.event:before{content:"";position:absolute;left:-19px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--blue);border:2px solid var(--paper)}
+.event.sight{background:var(--sight)}.event.food{background:var(--food)}.event.shop{background:var(--shop)}.event.neutral{background:var(--neutral)}
+.event-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.event time{font-size:14px;font-weight:800;color:var(--navy)}
+.event p{margin:5px 0;font-size:14px}
+.event-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:9px}
+.btn{border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:8px 12px;min-height:42px;font-weight:700;font-size:14px}
+.btn.primary{background:var(--navy);color:white}
+.btn.small{min-height:36px;padding:5px 10px}
+.transport{margin:7px 0 7px 10px;border-left:3px solid #b6c5d1;padding:8px 12px;color:#566d80;font-size:14px}
+.transport b{color:var(--navy)}
+.inline-check{display:flex;align-items:center;gap:7px;font-size:14px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--navy)}
+input,select,textarea{border:1.5px solid #aab9c6;border-radius:10px;padding:10px;background:#fff;color:var(--ink);min-width:0;width:100%}
+label{font-size:14px;font-weight:700;display:block;margin:8px 0 4px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.listrow{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #e3e9ed}
+.listrow span{flex:1}
+.progress{height:10px;background:#e3eaf0;border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--navy);width:0}
+.backtop{display:block;width:100%;margin:22px 0 8px}
+.notice{padding:11px 13px;border-radius:12px;background:#f4eee2;color:#705a35;font-size:14px}
+.hidden{display:none!important}
+.amount{font-size:23px;font-weight:800;color:var(--navy)}
+footer{text-align:center;color:#84919b;font-size:12px;padding:20px 0}
+@media(min-width:600px){.app{padding-left:22px;padding-right:22px}.hero{margin-left:-22px;margin-right:-22px;padding-left:28px}.nav{gap:12px}.nav button{min-height:72px}.grid2.wide{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="hero">
+  <div class="eyebrow">MY FIRST SOLO TRIP · 2027</div>
+  <h1>我的第一次獨遊自由行</h1>
+  <p>澳門・珠海・上海　｜　2027.02.25 — 03.01</p>
+  <div class="hero-stats">
+    <div class="stat"><b id="countdown">計算中</b><small id="countLabel">距離出發</small></div>
+    <div class="stat"><b>5 天 4 夜</b><small>旅行期間</small></div>
+    <div class="stat"><b>3 個城市</b><small>澳門・珠海・上海</small></div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="主要導覽">
+  <button class="active" data-page="overview"><span class="ico">⌂</span>總覽</button>
+  <button data-page="itinerary"><span class="ico">▦</span>每日行程</button>
+  <button data-page="checklist"><span class="ico">☷</span>行前清單</button>
+  <button data-page="stays"><span class="ico">▱</span>住宿速查</button>
+  <button data-page="budget"><span class="ico">＄</span>預算花費</button>
+</nav>
+
+<main>
+<section class="page active" id="overview">
+  <h2>旅程總覽</h2>
+  <div class="card">
+    <div class="row"><h3>這趟旅程</h3><span class="tag real">訂單日期已提供</span></div>
+    <p>台灣出發，經澳門、珠海，再前往上海，最後由上海返台。</p>
+    <div class="grid2">
+      <div class="kv">出發日期<b>2027/02/25（四）</b></div>
+      <div class="kv">回程日期<b>2027/03/01（一）</b></div>
+      <div class="kv">住宿晚數<b>4 晚</b></div>
+      <div class="kv">主要時區<b>UTC+8</b></div>
+    </div>
+  </div>
+  <div class="manage-head"><h3>航班資訊</h3><button class="btn primary small" onclick="addFlight()">＋ 新增航班</button></div>
+  <p class="editor-note">可新增、編輯或刪除航班。現有內容為依訂單截圖整理的資料，請以電子機票核對。</p>
+  <div id="flightList"></div>
+  <div class="card">
+    <div class="row"><h3>重要提醒</h3><span class="tag sample">行程提示</span></div>
+    <p>2/26 珠海航班 15:40 起飛，建議退房後預留充足時間前往珠海金灣機場，並以航空公司報到截止時間為準。</p>
+    <p>3/1 回程航班 15:50 起飛，上午安排以飯店退房、早餐及前往浦東機場為主，不排遠距離景點。</p>
+  </div>
+  <div class="card">
+    <div class="row"><h3>旅行花費總覽</h3><span class="tag">依記帳自動統計</span></div>
+    <div class="amount" id="grandTotal">NT$0</div>
+    <div class="muted">目前已記錄的台幣換算總額</div>
+    <button class="btn small" onclick="showPage('itinerary');document.querySelector('[data-day=\"0\"]').click()">前往每日記帳</button>
+  </div>
+  <button class="btn primary backtop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ 返回主選單</button>
+</section>
+
+<section class="page" id="itinerary">
+  <h2>每日行程</h2>
+  <div class="day-tabs" id="dayTabs">
+    <button class="active" data-day="0"><b>02/25</b><small>週四・D1</small></button>
+    <button data-day="1"><b>02/26</b><small>週五・D2</small></button>
+    <button data-day="2"><b>02/27</b><small>週六・D3</small></button>
+    <button data-day="3"><b>02/28</b><small>週日・D4</small></button>
+    <button data-day="4"><b>03/01</b><small>週一・D5</small></button>
+  </div>
+  <div class="summary-sticky">
+    <div class="weather">
+      <div class="wicon" id="weatherIcon">⛅</div>
+      <div style="flex:1"><b id="weatherTitle">示範天氣｜澳門</b><div class="muted" id="weatherDetail">最高 20°／最低 15°・降雨機率 20%</div><div class="muted" id="dress">穿搭：薄外套、舒適步行鞋</div></div>
+    </div>
+  </div>
+  <div class="card soft" id="staySummary">
+    <div class="row"><b id="stayName">如家精选酒店（珠海拱北口岸店）</b><span class="tag real">已提供訂單</span></div>
+    <div class="muted" id="stayAddress">珠海拱北口岸一帶；完整門牌待補</div>
+    <div class="muted" id="stayStation">鄰近：拱北口岸／珠海站（步行時間待核實）</div>
+    <div class="event-actions"><a class="btn small" id="stayMap" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=如家精选酒店+珠海拱北口岸店">住宿地圖 ↗</a></div>
+  </div>
+  <div class="row" style="margin:10px 0"><b id="dayHeading">D1｜澳門半日順遊</b><div class="wrap"><button class="btn small primary" id="sunnyBtn">晴天</button><button class="btn small" id="rainBtn">雨天備案</button></div></div>
+  <div class="muted" id="planNote">使用你提供的澳門原始時間軸；營業時間及公車班次出發前再核實。</div>
+  <div class="timeline" id="timeline"></div>
+  <div class="card" id="shoppingReminders">
+    <h3>🛍️ 當日購物與伴手禮提醒</h3>
+    <div id="shoppingContent"></div>
+  </div>
+  <div class="manage-head"><h3>行程編輯</h3><button class="btn primary small" onclick="addEvent()">＋ 新增當日行程</button></div>
+  <p class="editor-note">可針對目前日期新增、編輯、刪除活動；晴天與雨天方案分開管理。</p>
+  <button class="btn primary backtop" onclick="showPage('overview')">↑ 返回主選單</button>
+</section>
+
+<section class="page" id="checklist">
+  <h2>行前準備清單</h2>
+  <div class="card">
+    <div class="row"><b>整體準備進度</b><b id="progressText">0%</b></div>
+    <div class="progress" style="margin:9px 0"><i id="progressBar"></i></div>
+    <div class="muted" id="progressCount">0 / 0 項已完成</div>
+  </div>
+  <div class="card"><h3>行前待辦</h3><div id="todoList"></div><div class="formgrid"><input id="todoNew" placeholder="新增行前待辦"><button class="btn" onclick="addChecklist('todo')">＋ 新增項目</button></div></div>
+  <div class="card"><h3>行李準備</h3><div id="packingList"></div><div class="formgrid"><input id="packingNew" placeholder="新增行李項目"><button class="btn" onclick="addChecklist('packing')">＋ 新增項目</button></div></div>
+  <div class="card"><h3>行前需購買清單</h3><div id="buyList"></div><div class="formgrid"><input id="buyNew" placeholder="新增購買項目"><button class="btn" onclick="addChecklist('buy')">＋ 新增項目</button></div></div>
+  <button class="btn primary backtop" onclick="showPage('overview')">↑ 返回主選單</button>
+</section>
+
+<section class="page" id="stays">
+  <h2>住宿與實用資訊</h2>
+  <div class="manage-head"><h3>住宿資料</h3><button class="btn primary small" onclick="addStay()">＋ 新增住宿</button></div>
+  <p class="editor-note">住宿名稱、地址、車站、入住退房、房型及訂房編號都可自行維護。</p>
+  <div id="stayList"></div>
+  <div class="card">
+    <h3>旅遊資訊速查</h3>
+    <div class="grid2">
+      <div class="kv">中國大陸警察<b>110</b></div><div class="kv">中國大陸消防<b>119</b></div>
+      <div class="kv">中國大陸救護<b>120</b></div><div class="kv">澳門緊急求助<b>999</b></div>
+    </div>
+    <p class="muted">澳門緊急求助請以當地官方資訊為準；在澳門可使用 999 緊急求助電話。出發前再次核對。</p>
+    <label>旅遊保險公司／保單資料</label><input data-save="insurance" placeholder="尚未提供，請自行填寫">
+    <label>緊急聯絡人</label><input data-save="emergency" placeholder="姓名及電話（建議只存在個人裝置）">
+    <label>餐廳訂位／其他備註</label><textarea data-save="bookingNotes" rows="3" placeholder="輸入訂位編號或注意事項"></textarea>
+  </div>
+  <div class="card"><h3>預算與花費</h3><p>每日花費紀錄、匯率設定與旅程預算已獨立整理至「預算花費」功能。</p><button class="btn primary" onclick="showPage('budget')">開啟預算花費 ↗</button></div>
+  <button class="btn primary backtop" onclick="showPage('overview')">↑ 返回主選單</button>
+</section>
+
+<section class="page" id="budget">
+  <h2>預算與花費</h2>
+  <div class="card">
+    <div class="row"><h3>旅程預算</h3><span class="tag sample">可自行設定</span></div>
+    <label for="tripBudget">總預算（TWD）</label><input id="tripBudget" type="number" min="0" placeholder="輸入旅程總預算">
+    <div class="grid2" style="margin-top:12px"><div class="kv">已記錄支出<b id="budgetSpent">NT$0</b></div><div class="kv">預算剩餘<b id="budgetRemaining">尚未設定</b></div></div>
+    <div class="progress" style="margin-top:10px"><i id="budgetProgress"></i></div>
+  </div>
+  <div class="card">
+    <h3>新增花費</h3><div class="muted">依當日所在地選擇 MOP、CNY 或 TWD；匯率可自行調整，金額會換算為新台幣。</div>
+    <form id="expenseForm">
+      <div class="formgrid">
+        <div><label for="expenseDay">日期</label><select id="expenseDay"><option value="0">2/25（D1）</option><option value="1">2/26（D2）</option><option value="2">2/27（D3）</option><option value="3">2/28（D4）</option><option value="4">3/1（D5）</option></select></div>
+        <div><label for="expenseCategory">分類</label><select id="expenseCategory"><option>交通</option><option>餐飲</option><option>購物</option><option>住宿</option><option>門票娛樂</option><option>其他</option></select></div>
+        <div><label for="expenseCurrency">幣別</label><select id="expenseCurrency"><option value="MOP">MOP 澳門幣</option><option value="CNY">CNY 人民幣</option><option value="TWD">TWD 台幣</option></select></div>
+        <div><label for="expenseAmount">外幣金額</label><input id="expenseAmount" type="number" min="0" step="0.01" placeholder="例如 50" required></div>
+        <div><label for="expenseRate">換算台幣匯率</label><input id="expenseRate" type="number" min="0" step="0.0001" value="4.45" required></div>
+      </div>
+      <label for="expenseMemo">備註</label><input id="expenseMemo" placeholder="例如：公車、晚餐">
+      <button class="btn primary" style="margin-top:10px" type="submit">新增花費</button>
+    </form>
+  </div>
+  <div class="card"><h3>花費明細</h3><div id="expenseList"></div><div class="row" style="margin-top:10px"><b>全部花費換算總額</b><b id="dayTotal">NT$0</b></div></div>
+  <div class="card"><h3>匯率設定</h3><p class="muted">以下為示範匯率，請依實際換匯或刷卡帳單調整。</p><div class="formgrid"><div><label for="rateMOP">1 MOP = TWD</label><input id="rateMOP" type="number" step="0.0001"></div><div><label for="rateCNY">1 CNY = TWD</label><input id="rateCNY" type="number" step="0.0001"></div></div><button class="btn" onclick="saveRates()">儲存匯率</button></div>
+  <button class="btn primary backtop" onclick="showPage('overview')">↑ 返回主選單</button>
+</section>
+</main>
+<footer>個人旅行控制台・範例與訂單資料請於出發前再次核對</footer>個人旅行控制台・範例與訂單資料請於出發前再次核對</footer>
+</div>
+
+<script>
+const STORE='soloTrip2027_v1';
+const defaultData={
+  checks:{
+    todo:['確認護照效期','確認所有航班時間及行李額度','確認旅遊保險','確認手機漫遊／網路方案','準備跨境通關所需證件'],
+    packing:['護照及證件','手機與充電器','行動電源','轉接插頭','常備藥品','舒適步行鞋','外套與換洗衣物'],
+    buy:['網卡／eSIM','旅行分裝瓶','隨身小包']
+  },
+  expenses:[],done:{},custom:{},notes:{},rates:{MOP:4.45,CNY:4.5,TWD:1},flights:null,stays:null,dayEvents:null,shopping:null
+};
+let data;
+try{data={...defaultData,...JSON.parse(localStorage.getItem(STORE)||'{}')};data.checks={...defaultData.checks,...(data.checks||{})};data.expenses=data.expenses||[];data.done=data.done||{};data.custom=data.custom||{};data.notes=data.notes||{};data.rates={...defaultData.rates,...(data.rates||{})}}catch(e){data=structuredClone(defaultData)}
+function save(){localStorage.setItem(STORE,JSON.stringify(data));}
+const days=[
+ {date:'02/25',name:'澳門半日順遊',city:'澳門',weather:'示範天氣',icon:'⛅',hi:20,lo:15,rain:20,dress:'薄外套、舒適步行鞋',stay:'如家精选酒店（珠海拱北口岸店）',addr:'珠海拱北口岸一帶；完整門牌待補',station:'拱北口岸／珠海站；步行時間待核實',
+  events:[
+   ['08:25–10:10','台中飛往澳門','neutral','航班資料依訂單截圖：疑似 NX671。抵達後辦理入境，前往珠海飯店。','機場與飯店'],
+   ['10:10–14:00','澳門機場 → 珠海拱北 → 飯店','neutral','預留入境、跨境通關與交通時間；14:00 後辦理入住。','交通'],
+   ['15:45–16:15','拱北口岸周邊換匯','neutral','將人民幣兌換澳門幣，建議先換少量零錢。選擇正規兌換點並比較匯率。','換匯'],
+   ['16:15–16:45','拱北口岸過關 → 白鴿巢前地','neutral','原始規劃：步行過關後至關閘總站搭 17 號公車，白鴿巢前地下車，再步行約 5 分鐘。班次與路線出發前核實。','交通'],
+   ['16:45–17:35','大三巴牌坊 ＆ 戀愛巷','sight','黃昏拍攝大三巴與粉黃色戀愛巷。可視體力及時間前往大炮台。','景點',true],
+   ['17:35–17:50','世記咖啡外賣店','food','料理：澳門小吃。推薦：厚蛋豬扒包、多士、瓦煲咖啡或奶茶。預算：範例 MOP 30–70。','美食'],
+   ['17:50–18:10','最香餅家（夜呣街）','shop','推薦：炭燒杏仁餅。熱門口味可能提早售完；若打烊或售罄，改往英記或鉅記餅家。','購物'],
+   ['18:10–18:45','八目烘焙','food','推薦：蛋撻。若營業時間不符，依現場狀況調整；瑪嘉烈蛋撻店為備案，需留意打烊時間。','美食'],
+   ['18:45–20:30','新葡京 → 永利表演湖 → 南灣湖','sight','沿新馬路往海邊步行，欣賞新葡京外觀、永利表演湖及南灣湖夜景。','景點'],
+   ['20:30–21:15','亞馬喇前地 → 關閘 → 珠海','neutral','原始規劃搭乘 3、3X、10、25B 等路線返回關閘。確認當日末班車及口岸通關安排；不要把 24:00 當成保證可通關時間。','交通']
+  ],
+  rain:[['08:25–14:00','抵達澳門、跨境及飯店入住','neutral','與晴天方案相同，預留通關及入住時間。','交通'],['15:45–16:30','拱北換匯及過關','neutral','視天候及通關情況調整。','交通'],['16:30–18:30','大三巴周邊室內店家／商場備案','shop','雨勢較大時縮短戶外拍照，改以室內購物、糕餅店及咖啡店為主。','購物'],['18:30–20:15','新葡京、永利周邊室內空間','sight','戶外表演湖與南灣湖散步視雨勢取消。','景點'],['20:15–21:15','返回關閘及珠海','neutral','預留交通及通關時間。','交通']]},
+ {date:'02/26',name:'珠海 → 上海',city:'珠海／上海',weather:'示範天氣',icon:'⛅',hi:17,lo:9,rain:20,dress:'薄羽絨或保暖外套',stay:'上海市區飯店（範例）',addr:'建議人民廣場／南京東路地鐵沿線，實際地址待訂',station:'依實際飯店更新',
+  events:[['08:00–09:00','早餐及整理行李','neutral','確認證件、航班資料與行李。','住宿'],['09:00–10:30','珠海拱北周邊自由活動','sight','範例安排：口岸周邊簡單散步或補買用品，避免遠距離移動。','景點'],['10:30–11:30','返回飯店取行李','neutral','確認退房及行李件數。','住宿'],['12:00 前','飯店退房','neutral','訂單要求 12:00 前退房。','住宿'],['12:00–14:00','前往珠海金灣機場','neutral','範例交通：預約車／計程車。實際車程依路況，建議預留充足時間。','交通'],['15:40–18:05','珠海 ZUH → 上海浦東 PVG','neutral','依訂單截圖；航班編號疑似 C23755，待電子機票核對。','航班'],['18:05–20:00','浦東機場 → 上海飯店','neutral','範例：依飯店位置搭乘地鐵、機場交通或計程車。','交通'],['20:00–21:00','飯店附近晚餐','food','範例：選擇飯店附近餐館，避免抵達首晚安排過滿。預算 CNY 40–80。','美食']],
+  rain:[['08:00–11:30','早餐、整理行李及飯店休息','neutral','雨天減少戶外活動，準時退房。','住宿'],['12:00–14:00','前往珠海金灣機場','neutral','以預約車或計程車為主，保留交通緩衝。','交通'],['15:40–20:00','飛往上海及前往飯店','neutral','依訂單航班與住宿位置調整。','航班'],['20:00–21:00','飯店附近用餐','food','選擇室內餐廳。','美食']]},
+ {date:'02/27',name:'上海經典市區觀光',city:'上海',weather:'示範天氣',icon:'🌥️',hi:12,lo:5,rain:25,dress:'保暖外套、圍巾及好走的鞋',stay:'上海市區飯店（範例）',addr:'實際飯店地址待填',station:'依實際飯店更新',
+  events:[['08:30–09:30','早餐','food','範例：飯店附近早餐。預算 CNY 20–40。','美食'],['09:30–11:30','豫園及城隍廟','sight','古典園林、老街與特色小吃。建議停留約 2 小時。','景點',true],['11:30–12:30','城隍廟周邊午餐','food','範例：上海小籠包、生煎等。預算 CNY 40–80。','美食'],['12:30–13:00','前往南京東路','neutral','範例：地鐵或步行接駁，依即時路線調整。','交通'],['13:00–15:00','南京東路步行街','shop','推薦：伴手禮、食品及日用品。營業時間依店家公告。','購物'],['15:00–17:00','外灘','sight','沿黃浦江欣賞歷史建築群。預計停留約 1.5–2 小時。','景點',true],['17:00–18:00','前往陸家嘴','neutral','範例：地鐵或輪渡，視天候及人潮決定。','交通'],['18:00–20:00','陸家嘴夜景','sight','欣賞東方明珠及浦東天際線；觀景台門票另計。','景點'],['20:00–21:00','晚餐及返回飯店','food','範例：依飯店位置安排晚餐。','美食']],
+  rain:[['09:00–11:00','豫園周邊室內景點／茶館','sight','縮短戶外步行，視開放狀況調整。','景點'],['11:00–13:00','城隍廟商圈午餐及室內逛街','food','以室內用餐及商店為主。','美食'],['13:00–16:00','大型商場購物','shop','範例：南京東路或人民廣場周邊商場。','購物'],['16:00–19:00','室內展館／商場及晚餐','sight','依展館開放時間及交通調整。','景點'],['19:00–20:00','返回飯店','neutral','搭乘大眾運輸或計程車。','交通']]},
+ {date:'02/28',name:'上海街區漫遊與購物',city:'上海',weather:'示範天氣',icon:'🌥️',hi:13,lo:6,rain:20,dress:'保暖外套，洋蔥式穿搭',stay:'上海市區飯店（範例）',addr:'實際飯店地址待填',station:'依實際飯店更新',
+  events:[['08:30–09:30','早餐','food','範例：飯店附近早餐。','美食'],['09:30–11:30','武康路街區','sight','街區建築、咖啡店與拍照散步。預計停留約 2 小時。','景點',true],['11:30–12:30','安福路午餐','food','範例：咖啡館或上海家常料理。預算 CNY 50–100。','美食'],['12:30–14:00','安福路周邊散步','sight','依個人興趣選擇店家，避免把所有店家都排成必訪。','景點'],['14:00–15:00','前往新天地','neutral','範例：地鐵／計程車，依即時路線調整。','交通'],['15:00–17:00','新天地','sight','石庫門街區及周邊商店。','景點'],['17:00–19:00','淮海中路購物','shop','推薦：生活選物、服飾、文創商品。退稅條件以店家及官方規定為準。','購物'],['19:00–20:30','上海晚餐','food','範例：上海本幫菜或特色餐館。預算 CNY 60–120。','美食'],['20:30–21:00','返回飯店、整理行李','neutral','隔日搭乘返台航班，先確認前往浦東機場方式。','住宿']],
+  rain:[['09:30–11:30','室內咖啡館／展覽','sight','雨天減少街區長距離步行。','景點'],['11:30–13:00','室內用餐','food','範例：安福路周邊或交通方便的餐廳。','美食'],['13:00–17:00','商場及室內購物','shop','範例：淮海中路、新天地周邊室內商場。','購物'],['17:00–19:00','室內景點或休息','sight','依當日開放資訊調整。','景點'],['19:00–21:00','晚餐、回飯店整理行李','neutral','準備隔日退房及機場交通。','住宿']]},
+ {date:'03/01',name:'上海 → 台灣',city:'上海',weather:'示範天氣',icon:'⛅',hi:13,lo:6,rain:15,dress:'保暖外套，機場內可分層穿搭',stay:'退房日',addr:'上海飯店地址待填',station:'依實際飯店更新',
+  events:[['07:30–09:00','早餐及最後整理','neutral','確認護照、手機、錢包、行李及購物物品。','住宿'],['09:00–10:00','飯店退房','neutral','確認帳單、取回寄放行李。','住宿'],['10:00–12:00','前往浦東機場','neutral','範例：依飯店位置選擇地鐵、機場交通或計程車。預留足夠時間。','交通'],['12:00–14:30','機場報到、托運及安檢','neutral','依航空公司規定及機場指示辦理。','機場'],['15:50–17:55','上海浦東 PVG → 台北桃園 TPE','neutral','依訂單截圖；航班編號疑似 C23095，待核對。','航班'],['17:55 起','抵達台灣、入境及返家','neutral','取行李、入境及安排返家交通。','抵達']],
+  rain:[['07:30–10:00','早餐、退房及整理','neutral','避免安排戶外景點。','住宿'],['10:00–12:00','前往浦東機場','neutral','雨天交通時間可能增加，提早出發。','交通'],['12:00–14:30','機場報到及安檢','neutral','依航空公司規定辦理。','機場'],['15:50–17:55','上海飛往台北','neutral','依訂單截圖，航班編號待核對。','航班']]}
+ ];
+// 可編輯資料的本機副本：不改動原始範例，使用者修改後保存於此瀏覽器。
+if(!Array.isArray(data.flights)) data.flights=[
+ {title:'第一段・去程',date:'2027/02/25',from:'台中 RMQ',to:'澳門 MFM',depart:'08:25',arrive:'10:10',duration:'1 小時 45 分',airline:'澳門航空（依代碼推測）',number:'疑似 NX671，待核對',baggage:'托運 1 件、手提 1 件（截圖資訊）',terminal:'待確認',note:'訂單截圖資料，請以電子機票核對'},
+ {title:'第二段・珠海至上海',date:'2027/02/26',from:'珠海 ZUH',to:'上海浦東 PVG',depart:'15:40',arrive:'18:05',duration:'2 小時 25 分',airline:'待核對',number:'截圖疑似 C23755',baggage:'待確認',terminal:'待確認',note:'訂單截圖資料，請以電子機票核對'},
+ {title:'第三段・回程',date:'2027/03/01',from:'上海浦東 PVG',to:'台北桃園 TPE',depart:'15:50',arrive:'17:55',duration:'2 小時 5 分',airline:'待核對',number:'截圖疑似 C23095',baggage:'待確認',terminal:'待確認',note:'訂單截圖顯示總額 NT$8,393'}
+ ];
+if(!Array.isArray(data.stays)) data.stays=[
+ {city:'珠海',dates:'2/25–2/26',name:'如家精选酒店（珠海拱北口岸店）',room:'商務大床房 A（內窗）・1 間・2 位成人',address:'珠海拱北口岸一帶，完整門牌待補',station:'拱北口岸／珠海站；步行時間待核實',checkin:'2/25 14:00 後',checkout:'2/26 12:00 前',booking:'截圖未能完整辨識，待補',map:'如家精选酒店 珠海拱北口岸店',note:'訂單截圖顯示金額 MOP 2,266，付款幣別與訂單內容請再核對'},
+ {city:'上海',dates:'2/26–3/1',name:'上海市區飯店（待選）',room:'範例房型，待訂',address:'建議人民廣場／南京東路地鐵沿線，實際地址待訂',station:'依實際飯店更新',checkin:'2/26（時間待確認）',checkout:'3/1（時間待確認）',booking:'尚未提供',map:'上海人民廣場酒店',note:'範例住宿，尚未實際預訂'}
+ ];
+if(!Array.isArray(data.dayEvents)) data.dayEvents=days.map(d=>({events:d.events,rain:d.rain}));
+if(!data.shopping) data.shopping=[
+ '澳門：杏仁餅、蛋撻及特色糕餅；最香餅家可能提早售罄，先買再安排替代店。',
+ '珠海：拱北口岸周邊商場採買；請依當日過關與前往機場時間調整。',
+ '上海：食品、文創商品及商圈伴手禮；退稅資格、門檻與辦理地點以購物當時官方規定為準。',
+ '上海：可於淮海中路、新天地或南京東路購物；留意行李容量及返台攜帶規範。',
+ '返台日：確認液體、食品及行李重量限制，預留整理與托運時間。'
+ ];
+save();
+let activeDay=0,weatherMode='sunny';
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('#dayTabs button').forEach(b=>b.addEventListener('click',()=>{activeDay=+b.dataset.day;document.querySelectorAll('#dayTabs button').forEach(x=>x.classList.toggle('active',x===b));renderDay();}));
+document.getElementById('sunnyBtn').onclick=()=>{weatherMode='sunny';renderDay()};
+document.getElementById('rainBtn').onclick=()=>{weatherMode='rain';renderDay()};
+function renderDay(){
+ const d=days[activeDay];document.getElementById('weatherIcon').textContent=d.icon;document.getElementById('weatherTitle').textContent=d.weather+'｜'+d.city;document.getElementById('weatherDetail').textContent=`最高 ${d.hi}°／最低 ${d.lo}°・降雨機率 ${d.rain}%`;document.getElementById('dress').textContent='穿搭：'+d.dress;
+ const stay=activeDay===0?data.stays[0]:(data.stays[1]||data.stays[0]);const stayName=stay?stay.name:d.stay;document.getElementById('stayName').textContent=stayName;document.getElementById('stayAddress').textContent=stay?stay.address:d.addr;document.getElementById('stayStation').textContent='鄰近車站：'+(stay?stay.station:d.station);
+ const q=encodeURIComponent(stay?(stay.map||stay.name):d.stay);document.getElementById('stayMap').href='https://www.google.com/maps/search/?api=1&query='+q;
+ document.getElementById('dayHeading').textContent=`D${activeDay+1}｜${d.name}`;document.getElementById('planNote').textContent=weatherMode==='sunny'?'晴天行程｜'+(activeDay===0?'沿用你提供的澳門原始時間軸；店家營業時間及公車班次出發前再核實。':'未提供的景點與活動均為範例，可自行修改。'):'雨天備案｜依天候調整戶外活動，保留交通與航班必要安排。';
+ document.getElementById('sunnyBtn').classList.toggle('primary',weatherMode==='sunny');document.getElementById('rainBtn').classList.toggle('primary',weatherMode==='rain');
+ const events=weatherMode==='sunny'?data.dayEvents[activeDay].events:data.dayEvents[activeDay].rain;
+ document.getElementById('timeline').innerHTML=events.map((e,i)=>{let [time,title,type,desc,kind,must]=e;let key=`${activeDay}_${weatherMode}_${i}`;let done=!!data.done[key];let mapTitle=encodeURIComponent(title+' '+d.city);return `<article class="event ${type}" style="animation:fadeUp .25s ease ${Math.min(i*.035,.28)}s both"><div class="event-top"><time>${time}</time><span class="tag ${type==='sight'?'':'pending'}">${kind}</span></div><h4>${title} ${must?'<span class="tag real">必去</span>':''}</h4><p>${desc}</p><div class="event-actions"><label class="inline-check"><input type="checkbox" ${done?'checked':''} onchange="toggleDone('${key}',this.checked)"> 已完成</label><a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${mapTitle}">地圖 ↗</a><button class="btn small" onclick="editEvent(${i})">編輯</button><button class="btn small" onclick="deleteEvent(${i})">刪除</button></div></article>`}).join('');
+ document.getElementById('shoppingContent').innerHTML='<p>'+escapeHTML(data.shopping[activeDay]||'尚未設定當日購物提醒。')+'</p><button class="btn small" onclick="editShopping('+activeDay+')">編輯當日提醒</button>';
+}
+function toggleDone(k,v){data.done[k]=v;save()}
+function renderExpenses(){
+ let rows=data.expenses;let total=rows.reduce((s,x)=>s+x.twd,0);
+ document.getElementById('expenseList').innerHTML=rows.map(x=>`<div class="listrow"><span><b>D${x.day+1}｜${x.category}</b><br><small class="muted">${x.amount} ${x.currency} × ${x.rate}｜${escapeHTML(x.memo||'無備註')}</small></span><b>NT$${Math.round(x.twd).toLocaleString()}</b><button class="btn small" onclick="editExpense('${x.id}')">編輯</button><button class="btn small" onclick="deleteExpense('${x.id}')">刪除</button></div>`).join('')||'<p class="muted">尚無花費紀錄。</p>';
+ document.getElementById('dayTotal').textContent='NT$'+Math.round(total).toLocaleString();updateTotals();
+}
+document.getElementById('expenseCurrency').addEventListener('change',e=>{let c=e.target.value;document.getElementById('expenseRate').value=data.rates[c]});
+document.getElementById('expenseForm').addEventListener('submit',e=>{e.preventDefault();let currency=document.getElementById('expenseCurrency').value,amount=+document.getElementById('expenseAmount').value,rate=+document.getElementById('expenseRate').value;if(!(amount>=0&&rate>0))return;data.rates[currency]=rate;data.expenses.push({id:Date.now().toString(),day:+document.getElementById('expenseDay').value,category:document.getElementById('expenseCategory').value,currency,amount,rate,twd:amount*rate,memo:document.getElementById('expenseMemo').value});save();e.target.reset();document.getElementById('expenseRate').value=data.rates.MOP;renderExpenses()});
+function editExpense(id){let x=data.expenses.find(v=>v.id===id);if(!x)return;let amount=prompt('修改金額',x.amount);if(amount===null)return;let rate=prompt('修改匯率',x.rate);if(rate===null)return;let memo=prompt('修改備註',x.memo||'');if(memo===null)return;x.amount=+amount;x.rate=+rate;x.twd=x.amount*x.rate;x.memo=memo;save();renderExpenses()}
+function deleteExpense(id){if(!confirm('確定刪除此筆花費？'))return;data.expenses=data.expenses.filter(x=>x.id!==id);save();renderExpenses()}
+function updateTotals(){let n=data.expenses.reduce((s,x)=>s+x.twd,0);document.getElementById('grandTotal').textContent='NT$'+Math.round(n).toLocaleString();let a=document.getElementById('stayGrandTotal');if(a)a.textContent='NT$'+Math.round(n).toLocaleString();let spent=document.getElementById('budgetSpent'),remain=document.getElementById('budgetRemaining'),bar=document.getElementById('budgetProgress'),budget=+(data.notes.budget||0);if(spent)spent.textContent='NT$'+Math.round(n).toLocaleString();if(remain)remain.textContent=budget?'NT$'+Math.round(budget-n).toLocaleString():'尚未設定';if(bar)bar.style.width=budget?Math.min(100,n/budget*100)+'%':'0%';}
+function saveRates(){data.rates.MOP=+document.getElementById('rateMOP').value||data.rates.MOP;data.rates.CNY=+document.getElementById('rateCNY').value||data.rates.CNY;save();alert('匯率已儲存。新增花費時會帶入目前匯率。')}
+function renderChecks(){
+ const ids={todo:'todoList',packing:'packingList',buy:'buyList'};
+ Object.keys(ids).forEach(k=>{document.getElementById(ids[k]).innerHTML=data.checks[k].map((t,i)=>{let key=k+'_'+i;return `<div class="listrow"><input type="checkbox" ${data.done[key]?'checked':''} onchange="data.done['${key}']=this.checked;save();renderChecks()"><span style="${data.done[key]?'text-decoration:line-through;color:#83909a':''}">${escapeHTML(t)}</span><button class="btn small" onclick="removeCheck('${k}',${i})">移除</button></div>`}).join('')});
+ let all=Object.entries(data.checks).flatMap(([k,a])=>a.map((_,i)=>data.done[k+'_'+i]));let done=all.filter(Boolean).length,pct=all.length?Math.round(done/all.length*100):0;document.getElementById('progressText').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressCount').textContent=`${done} / ${all.length} 項已完成`; 
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addChecklist(k){let el=document.getElementById(k+'New'),v=el.value.trim();if(!v)return;data.checks[k].push(v);el.value='';save();renderChecks()}
+function removeCheck(k,i){data.checks[k].splice(i,1);save();renderChecks()}
+document.querySelectorAll('[data-save]').forEach(el=>{let k=el.dataset.save;el.value=data.notes[k]||'';el.addEventListener('input',()=>{data.notes[k]=el.value;save()})});
+function countdown(){let start=new Date('2027-02-25T00:00:00+08:00'),end=new Date('2027-03-01T23:59:59+08:00'),now=new Date(),el=document.getElementById('countdown'),lab=document.getElementById('countLabel');if(now<start){let ms=start-now,daysLeft=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000);el.textContent=`${daysLeft} 天 ${hours} 小時`;lab.textContent='距離出發'}else if(now<=end){let day=Math.min(5,Math.floor((now-start)/86400000)+1);el.textContent=`旅行第 ${day} 天`;lab.textContent='目前旅程天數'}else{el.textContent='旅程已結束';lab.textContent='期待下一次旅行'}}
+function askFields(title,fields){let out={};for(const [key,label] of fields){let v=prompt(title+'｜'+label, String(key.value??''));if(v===null)return null;out[key.name]=v;}return out;}
+function renderFlights(){const box=document.getElementById('flightList');box.innerHTML=data.flights.map((f,i)=>`<article class="flight"><div class="flight-head"><b>${escapeHTML(f.title)}</b><span class="tag sample">可編輯</span></div><div class="grid2"><div><div class="bigtime">${escapeHTML(f.depart)}</div><b>${escapeHTML(f.from)}</b><div class="muted">${escapeHTML(f.date)}</div></div><div style="text-align:right"><div class="bigtime">${escapeHTML(f.arrive)}</div><b>${escapeHTML(f.to)}</b><div class="muted">${escapeHTML(f.duration)}</div></div></div><div class="airline-line">${escapeHTML(f.airline)}｜${escapeHTML(f.number)}</div><div class="flight-meta"><div>航廈<b>${escapeHTML(f.terminal)}</b></div><div>行李<b>${escapeHTML(f.baggage)}</b></div><div>備註<b>${escapeHTML(f.note||'—')}</b></div></div><div class="manage-actions"><button class="btn small" onclick="editFlight(${i})">編輯</button><button class="btn small" onclick="removeFlight(${i})">刪除</button></div></article>`).join('')||'<p class="muted">尚未新增航班。</p>'}
+const flightFields=[['title','航段名稱'],['date','日期'],['from','出發機場／城市'],['to','抵達機場／城市'],['depart','起飛時間'],['arrive','抵達時間'],['duration','飛行時間'],['airline','航空公司'],['number','航班編號'],['terminal','航廈'],['baggage','行李額度'],['note','備註']];
+function addFlight(){let f={};for(let [k,l] of flightFields){let v=prompt('新增航班｜'+l,'');if(v===null)return;f[k]=v}data.flights.push(f);save();renderFlights()}
+function editFlight(i){let f=data.flights[i];for(let [k,l] of flightFields){let v=prompt('編輯航班｜'+l,f[k]||'');if(v===null)return;f[k]=v}save();renderFlights()}
+function removeFlight(i){if(confirm('確定刪除此航班？')){data.flights.splice(i,1);save();renderFlights()}}
+function renderStays(){document.getElementById('stayList').innerHTML=data.stays.map((x,i)=>`<div class="card"><div class="row"><h3>${escapeHTML(x.city)}｜${escapeHTML(x.dates)}</h3><span class="tag ${i===0?'real':'sample'}">${i===0?'訂單資料':'範例／自訂'}</span></div><h4>${escapeHTML(x.name)}</h4><p>${escapeHTML(x.room)}</p><p class="muted">地址：${escapeHTML(x.address)}<br>鄰近車站：${escapeHTML(x.station)}<br>入住：${escapeHTML(x.checkin)}　退房：${escapeHTML(x.checkout)}<br>訂房編號：${escapeHTML(x.booking)}<br>備註：${escapeHTML(x.note||'—')}</p><div class="manage-actions"><a class="btn small" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.map||x.name)}">Google 地圖 ↗</a><button class="btn small" onclick="editStay(${i})">編輯</button><button class="btn small" onclick="removeStay(${i})">刪除</button></div></div>`).join('')||'<p class="muted">尚未新增住宿。</p>'}
+const stayFields=[['city','城市'],['dates','住宿日期'],['name','飯店名稱'],['room','房型／人數'],['address','詳細地址'],['station','最近車站與步行時間'],['checkin','入住時間'],['checkout','退房時間'],['booking','訂房編號'],['map','地圖搜尋名稱'],['note','備註']];
+function addStay(){let x={};for(let [k,l] of stayFields){let v=prompt('新增住宿｜'+l,'');if(v===null)return;x[k]=v}data.stays.push(x);save();renderStays()}
+function editStay(i){let x=data.stays[i];for(let [k,l] of stayFields){let v=prompt('編輯住宿｜'+l,x[k]||'');if(v===null)return;x[k]=v}save();renderStays();renderDay()}
+function removeStay(i){if(confirm('確定刪除此住宿資料？')){data.stays.splice(i,1);save();renderStays()}}
+function addEvent(){let arr=weatherMode==='sunny'?data.dayEvents[activeDay].events:data.dayEvents[activeDay].rain;let labels=['時間','活動名稱','類型（sight／food／shop／neutral）','說明','分類標籤'];let vals=[];for(let l of labels){let v=prompt('新增'+(weatherMode==='sunny'?'晴天':'雨天')+'行程｜'+l,'');if(v===null)return;vals.push(v)}arr.push([vals[0],vals[1],['sight','food','shop','neutral'].includes(vals[2])?vals[2]:'neutral',vals[3],vals[4],false]);save();renderDay()}
+function editEvent(i){let arr=weatherMode==='sunny'?data.dayEvents[activeDay].events:data.dayEvents[activeDay].rain;let e=arr[i];let labels=['時間','活動名稱','類型（sight／food／shop／neutral）','說明','分類標籤'];for(let j=0;j<5;j++){let v=prompt('編輯行程｜'+labels[j],e[j]||'');if(v===null)return;e[j]=j===2&& !['sight','food','shop','neutral'].includes(v)?'neutral':v}save();renderDay()}
+function deleteEvent(i){let arr=weatherMode==='sunny'?data.dayEvents[activeDay].events:data.dayEvents[activeDay].rain;if(confirm('確定刪除此行程？')){arr.splice(i,1);save();renderDay()}}
+function editShopping(i){let v=prompt('編輯當日購物與伴手禮提醒',data.shopping[i]||'');if(v!==null){data.shopping[i]=v;save();renderDay()}}
+function init(){countdown();renderDay();renderChecks();renderFlights();renderStays();renderExpenses();let b=document.getElementById('tripBudget');b.value=data.notes.budget||'';b.addEventListener('input',()=>{data.notes.budget=b.value;save();updateTotals()});document.getElementById('rateMOP').value=data.rates.MOP;document.getElementById('rateCNY').value=data.rates.CNY;updateTotals();setInterval(countdown,60000)}
+init();
+</script>
+</body>
+</html>
